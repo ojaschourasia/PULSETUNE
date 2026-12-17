@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>PulseTune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07050f;--tx:#f4efff;--mu:#a79fc9;--c:#b57cff;--d:1s;--p1:#7c6cff;--p2:#ff4fd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--tx);font:16px/1.45 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:fl 18s ease-in-out infinite alternate}
+body::before{background:#5b3bff;top:-30vmax;left:-25vmax}
+body::after{background:#ff2fb8;bottom:-35vmax;right:-25vmax;animation-delay:-9s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.wrap{max-width:1000px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:50px;height:32px}
+.wm{font:italic 700 27px/1 Kalam,"Segoe Script","Bradley Hand",cursive;background:linear-gradient(90deg,#fff,#d9c7ff 60%,#ff9be8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:2px 4px 2px 0}
+.tg{font-size:11px;color:var(--mu);letter-spacing:.03em}
+.chip{font-size:12px;color:var(--mu);border:1px solid rgba(181,124,255,.35);border-radius:99px;padding:5px 12px;background:rgba(255,255,255,.04);white-space:nowrap}
+main{display:grid;gap:16px}.col{display:grid;gap:16px;align-content:start}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:rgba(18,13,40,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:18px;border:1.5px solid rgba(181,124,255,.4);box-shadow:0 0 28px rgba(150,90,255,.2),inset 0 0 24px rgba(255,79,216,.05)}
+.hero{text-align:center}
+.heart{width:min(72vw,260px);margin:2px auto 0;position:relative;animation:b var(--d) ease-in-out infinite}
+.heart svg{width:100%;display:block;color:var(--c);filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 30px var(--c));transition:color 1s}
+.heart .n{position:absolute;inset:0;display:grid;place-content:center;padding-bottom:9%}
+#bpm{font-size:72px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 22px var(--c)}
+.n small{color:var(--mu);font-size:13px}
+@keyframes b{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}30%{transform:scale(1.035)}42%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.heart,body::before,body::after{animation:none}}
+canvas{width:100%;height:84px;display:block;margin-top:6px}
+#zone{font-size:19px;font-weight:700;margin:6px 0 2px}
+.mu{color:var(--mu);font-size:13px}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin:10px auto 0;max-width:320px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#4df2e0,#b57cff,#ff4d6d);transition:width .8s}
+.ck{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:13px;color:#e8defc}
+.ck span::before{content:"✓ ";color:#7dff6a;font-weight:900}
+h2{font-size:15px;margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(181,124,255,.3);border-radius:14px;padding:12px 14px;cursor:pointer;flex:1;min-width:0;transition:transform .15s,background .2s}
+button:hover{background:rgba(181,124,255,.2)}button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+button.p,button.on{background:linear-gradient(135deg,var(--p1),var(--p2));border-color:transparent;font-weight:700}
+button.p{box-shadow:0 6px 24px rgba(255,79,216,.35)}
+button:disabled{opacity:.45}
+input[type=text],input:not([type]){font:inherit;width:100%;background:rgba(255,255,255,.06);color:var(--tx);border:1px solid rgba(181,124,255,.3);border-radius:12px;padding:11px}
+input[type=range]{width:100%;accent-color:var(--p2)}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--p2);flex:none}
+.pr{display:flex;align-items:center;gap:12px}
+#q{font-size:21px;font-weight:700;line-height:1.2}
+.eq{display:flex;align-items:flex-end;gap:3px;height:30px;flex:none}
+.eq i{width:4px;height:100%;background:var(--c);border-radius:3px;transform-origin:bottom;animation:eq calc(var(--d)*.9) ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+#msg{min-height:22px;font-size:14px;color:#ffd166;margin-top:8px}
+code{font-size:12px;word-break:break-all;color:#ff9be8}
+#splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:20px;transition:opacity .6s,visibility .6s;overflow:hidden}
+#splash.out{opacity:0;visibility:hidden}
+#splash::before{content:"";position:absolute;width:90vmax;height:90vmax;background:radial-gradient(circle,rgba(124,108,255,.32),transparent 60%)}
+.sc{position:relative;width:100%;max-width:420px;border-radius:28px;padding:22px;background:rgba(10,8,24,.88);border:2px solid #b57cff;box-shadow:0 0 0 1px rgba(255,79,216,.4),0 0 44px rgba(181,124,255,.55),inset 0 0 30px rgba(124,108,255,.25);animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}}
+.sh{display:flex;align-items:center;gap:12px}
+.sh svg{width:84px;height:54px;flex:none}
+.sh .wm{font-size:38px}
+.sh .tg{font-size:14px;margin-top:6px;color:#e8defc}
+.sb{display:flex;gap:14px;align-items:flex-end;margin-top:18px}
+.sb ul{list-style:none;margin:0;padding:0;flex:1;font:italic 700 17px/1.25 Kalam,"Segoe Script",cursive}
+.sb li{display:flex;gap:8px;margin-bottom:14px}
+.sb li::before{content:"✓";color:#7dff6a;font-style:normal;font-weight:900}
+.tab{width:150px;flex:none;border:3px solid #cfc6e6;border-radius:14px;background:#0a0818;padding:10px;box-shadow:0 0 20px rgba(181,124,255,.4)}
+.tab svg{width:100%;display:block;color:#ff3d8b;filter:drop-shadow(0 0 8px #ff3d8b);animation:b .9s ease-in-out infinite}
+.ct{display:flex;justify-content:space-around;margin-top:8px}.ct i{width:10px;height:10px;border-radius:50%;border:2px solid #9aa7ff}
+.ld{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:18px;overflow:hidden}
+.ld i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p1),var(--p2));animation:ld 2s linear forwards}
+@keyframes ld{to{width:100%}}
+.ecg{stroke-dasharray:260;stroke-dashoffset:260;animation:dr 1.4s ease-out .3s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient>
+<symbol id="h" viewBox="0 0 24 22"><path d="M12 20.5S3 14.8 1.6 8.6C.9 5 3.2 2 6.4 2c2.3 0 4.2 1.2 5.6 3.3C13.4 3.2 15.3 2 17.6 2c3.2 0 5.5 3 4.8 6.6C21 14.8 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="splash"><div class="sc">
+ <div class="sh"><svg viewBox="0 0 120 60"><path class="ecg" d="M2 34H28L36 12L47 52L57 20L64 36H84L92 26L100 36H118" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div><div class="wm">PulseTune</div><div class="tg">AI Music Recommendation</div></div></div>
+ <div class="sb"><ul><li>Syncs with your Heart Rate &amp; Mood</li><li>Spotify Integration</li></ul>
+ <div class="tab"><svg viewBox="0 0 24 22"><use href="#h"/><path d="M5 11.5h3.6l1.6-3.4 2.4 6.2 1.8-4 1 1.2H19" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ct"><i></i><i></i><i></i></div></div></div>
+ <div class="ld"><i></i></div>
+</div></div>
+
+<div class="wrap">
+<header><div class="brand"><svg viewBox="0 0 120 60"><path d="M2 34H28L36 12L47 52L57 20L64 36H84L92 26L100 36H118" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><div class="wm">PulseTune</div><div class="tg">AI Music Recommendation</div></div></div><span class="chip" id="src">No heart-rate source</span></header>
+<main>
+<div class="col">
+ <div class="card hero">
+  <div class="heart"><svg viewBox="0 0 24 22"><use href="#h"/></svg><div class="n"><div id="bpm">--</div><small>BPM</small></div></div>
+  <canvas id="ecg"></canvas>
+  <div id="zone">Waiting for a heartbeat</div>
+  <div class="mu" id="stress">Connect your watch or use the slider</div>
+  <div class="bar"><i id="sb"></i></div>
+  <div class="ck"><span>Syncs with your heart rate &amp; mood</span><span>Spotify integration</span></div>
+ </div>
+ <div class="card">
+  <h2>Heart-rate source</h2>
+  <div class="row"><button class="p" id="bt">Connect watch (Bluetooth)</button><button id="man">Manual slider</button></div>
+  <div id="manbox" hidden><label>Heart rate <b id="mv">75</b></label><input type="range" id="sl" min="45" max="180" value="75"></div>
+  <p class="mu" style="margin:12px 0 0">Switch on heart-rate broadcast on the watch ("HR push" in Da Fit, boAt, Noise). Works in Chrome on Android or desktop.</p>
+ </div>
+</div>
+<div class="col">
+ <div class="card"><h2>What should the music do?</h2>
+  <div class="row" id="modes"><button data-m="calm">Calm me</button><button data-m="focus">Focus</button><button data-m="energise">Lift me</button><button data-m="match">Match me</button></div></div>
+ <div class="card"><h2>Now matching your heartbeat</h2>
+  <div class="pr"><div class="eq"><i></i><i></i><i></i><i></i></div><div id="q">Start a heart-rate source</div></div>
+  <div class="mu" style="margin-top:4px">Aiming for <b id="tgt">--</b> BPM</div>
+  <div class="row" style="margin-top:14px"><button class="p" id="sp">▶ Play on Spotify</button><button id="alt">Try another</button></div>
+  <div class="mu" style="margin-top:14px">Free plan? Open the same search in your app:</div>
+  <div class="row" style="margin-top:6px"><button id="sf">Spotify</button><button id="yt">YT Music</button><button id="js">JioSaavn</button></div>
+  <div id="msg" role="status"></div></div>
+ <div class="card"><h2>Options</h2>
+  <label>Switch Spotify music automatically <input type="checkbox" id="auto"></label>
+  <label>Soft pulse tone at the target BPM <input type="checkbox" id="tone"></label>
+  <label>Keep screen on <input type="checkbox" id="wl"></label>
+  <label>Language <input id="lang" placeholder="hindi, punjabi, english" style="width:58%"></label></div>
+ <div class="card"><h2>Spotify setup (Premium auto-play)</h2>
+  <input id="cid" placeholder="Paste your Spotify Client ID">
+  <p class="mu">Add this exact Redirect URI in your Spotify app:<br><code id="ru"></code></p>
+  <button id="login">Connect Spotify</button></div>
+</div>
+</main></div>
+<script>
+const $=i=>document.getElementById(i),L=localStorage,msg=t=>$('msg').textContent=t,setSrc=t=>$('src').textContent=t;
+const Z=[
+ {m:60,n:'Deep rest',c:'#4df2e0',q:['sleep ambient','calm piano','soft instrumental']},
+ {m:75,n:'Relaxed',c:'#7aa2ff',q:['lofi chill','acoustic chill','soft love songs']},
+ {m:95,n:'Active',c:'#b57cff',q:['feel good','indie pop','happy songs']},
+ {m:120,n:'Energised',c:'#ff5cd0',q:['dance hits','party songs','upbeat workout']},
+ {m:999,n:'Peak effort',c:'#ff4d6d',q:['gym workout','high intensity','running hits']}];
+const F=['deep focus','instrumental study','lofi beats to focus'];
+const S={avg:0,hr:0,buf:[],rr:[],mode:L.mode||'calm',zi:-1,alt:0,tgt:0,demo:0};
+const zoneOf=b=>Z.findIndex(z=>b<z.m);
+const query=()=>{const q=S.mode=='focus'?F:Z[zoneOf(S.tgt)].q;return(q[S.alt%q.length]+' '+($('lang').value||'')).trim()};
+
+function rmssd(){const r=S.rr.slice(-40);if(r.length<10)return 0;let s=0;for(let i=1;i<r.length;i++)s+=(r[i]-r[i-1])**2;return Math.sqrt(s/(r.length-1))}
+
+function feed(hr){
+ S.hr=hr;S.buf.push(hr);if(S.buf.length>12)S.buf.shift();
+ S.avg=Math.round(S.buf.reduce((x,y)=>x+y)/S.buf.length);const a=S.avg;
+ S.tgt={calm:Math.max(55,a-12),focus:72,energise:Math.min(150,a+15),match:a}[S.mode];
+ const zi=zoneOf(S.tgt);
+ if(zi!==S.zi&&Date.now()-(S.t||0)>(S.demo?3000:20000)){S.zi=zi;S.t=Date.now();S.alt=0;if($('auto').checked&&L.srt)play()}
+ ui()}
+
+let ac,osc,lfo,g,tn;
+function ui(){
+ const a=S.avg;if(!a)return;
+ const z=Z[zoneOf(a)];
+ $('bpm').textContent=a;COL=z.c;
+ const r=document.documentElement.style;r.setProperty('--d',(60/a)+'s');r.setProperty('--c',z.c);
+ $('zone').textContent=z.n+', steering to '+({calm:'calm',focus:'focus',energise:'a lift',match:'your pace'})[S.mode];
+ const v=rmssd();
+ $('stress').textContent=v?'Stress (estimate): '+(v>50?'low':v>25?'medium':'high')+', HRV '+Math.round(v)+' ms':'Stress needs a watch that sends beat intervals';
+ $('tgt').textContent=S.tgt;$('sb').style.width=v?(v>50?25:v>25?55:85)+'%':'0';$('q').textContent=query();
+ if(tn){lfo.frequency.setTargetAtTime(S.tgt/60,ac.currentTime,2);osc.frequency.setTargetAtTime(110+S.tgt,ac.currentTime,2)}}
+
+/* Bluetooth heart rate (standard BLE service 0x180D) */
+$('bt').onclick=async()=>{
+ try{
+  const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['heart_rate']});
+  d.addEventListener('gattserverdisconnected',()=>setSrc('Disconnected, tap connect again'));
+  const sv=await(await d.gatt.connect()).getPrimaryService('heart_rate');
+  const c=await sv.getCharacteristic('heart_rate_measurement');
+  await c.startNotifications();
+  c.addEventListener('characteristicvaluechanged',e=>{
+   const v=e.target.value,f=v.getUint8(0);let i=1,hr;
+   if(f&1){hr=v.getUint16(1,true);i=3}else{hr=v.getUint8(1);i=2}
+   if(f&8)i+=2;
+   if(f&16)for(;i+1<v.byteLength;i+=2)S.rr.push(v.getUint16(i,true)/1024*1000);
+   if(hr>0){S.demo=0;feed(hr)}});
+  setSrc(d.name||'Watch connected');msg('');
+ }catch(e){msg('Could not connect: '+(e.message||e)+'. Check that heart-rate broadcast is on and the watch is not tied only to Da Fit.')}};
+if(!navigator.bluetooth){$('bt').disabled=true;$('bt').textContent='Bluetooth not available in this browser'}
+
+$('man').onclick=()=>{$('manbox').hidden=!$('manbox').hidden;S.demo=1;setSrc('Manual');S.buf=[];feed(+$('sl').value)};
+$('sl').oninput=e=>{$('mv').textContent=e.target.value;S.demo=1;S.buf=[];feed(+e.target.value)};
+
+const mark=()=>document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.mode));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{S.mode=L.mode=b.dataset.m;S.alt=0;S.zi=-1;mark();S.avg&&feed(S.hr)});
+mark();
+
+/* Links for apps without a public API */
+$('yt').onclick=()=>open('https://music.youtube.com/search?q='+encodeURIComponent(query()),'_blank');
+$('js').onclick=()=>open('https://www.jiosaavn.com/search/'+encodeURIComponent(query()),'_blank');
+$('sf').onclick=()=>open('https://open.spotify.com/search/'+encodeURIComponent(query()),'_blank');
+$('alt').onclick=()=>{S.alt++;ui()};
+
+/* Spotify (PKCE, no server needed) */
+const TOK='https://accounts.spotify.com/api/token',H={'Content-Type':'application/x-www-form-urlencoded'};
+const RU=()=>location.origin+location.pathname;
+const save=j=>{if(j.access_token){L.sat=j.access_token;L.sexp=Date.now()+j.expires_in*1000;if(j.refresh_token)L.srt=j.refresh_token}};
+async function login(){
+ const A='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ const v=[...crypto.getRandomValues(new Uint8Array(64))].map(b=>A[b%62]).join('');L.sv=v;
+ const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+ const ch=btoa(String.fromCharCode(...new Uint8Array(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:L.sid,response_type:'code',redirect_uri:RU(),scope:'user-modify-playback-state user-read-playback-state',code_challenge_method:'S256',code_challenge:ch})}
+async function tk(){
+ if(!L.srt)return;
+ if(Date.now()>+L.sexp-60000)save(await(await fetch(TOK,{method:'POST',headers:H,body:new URLSearchParams({client_id:L.sid,grant_type:'refresh_token',refresh_token:L.srt})})).json());
+ return L.sat}
+async function play(){
+ const t=await tk();if(!t)return msg('Connect Spotify first (bottom of the page).');
+ const h={Authorization:'Bearer '+t};
+ try{
+  const s=await(await fetch('https://api.spotify.com/v1/search?type=playlist&limit=5&q='+encodeURIComponent(query()),{headers:h})).json();
+  const p=(s.playlists?.items||[]).find(Boolean);
+  if(!p)return msg('No playlist found. Tap "Try another".');
+  const r=await fetch('https://api.spotify.com/v1/me/player/play',{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({context_uri:p.uri})});
+  msg(r.status==204?'Playing: '+p.name:r.status==404?'Open Spotify on this phone, play any song once, then tap again.':'Auto-play is Premium-only on Spotify. Tap the Spotify button below to open this search instead.');
+ }catch(e){msg('Spotify error. Check your connection.')}}
+$('sp').onclick=play;
+$('login').onclick=()=>{L.sid=$('cid').value.trim();if(!L.sid)return msg('Paste your Spotify Client ID first.');login()};
+
+/* Soft pulse tone: amplitude pulses at the target BPM */
+$('tone').onchange=e=>{
+ if(e.target.checked){
+  ac=ac||new AudioContext();osc=ac.createOscillator();lfo=ac.createOscillator();g=ac.createGain();const d=ac.createGain();
+  osc.frequency.value=110+(S.tgt||70);g.gain.value=.12;lfo.frequency.value=(S.tgt||70)/60;d.gain.value=.1;
+  lfo.connect(d);d.connect(g.gain);osc.connect(g);g.connect(ac.destination);osc.start();lfo.start();tn=1;
+ }else if(tn){osc.stop();lfo.stop();tn=0}};
+
+let wk;$('wl').onchange=async e=>{try{if(e.target.checked)wk=await navigator.wakeLock.request('screen');else wk&&wk.release()}catch(x){msg('Screen lock control is not supported here.')}};
+
+$('cid').value=L.sid||'';$('lang').value=L.lang||'';$('lang').oninput=()=>{L.lang=$('lang').value;ui()};
+$('ru').textContent=RU();
+(async()=>{
+ const c=new URLSearchParams(location.search).get('code');
+ if(c){try{save(await(await fetch(TOK,{method:'POST',headers:H,body:new URLSearchParams({client_id:L.sid,grant_type:'authorization_code',code:c,redirect_uri:RU(),code_verifier:L.sv})})).json())}catch(e){}history.replaceState({},'',location.pathname)}
+ if(L.srt)$('login').textContent='Spotify connected';
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+
+let COL='#b57cff';
+const cv=$('ecg'),cx=cv.getContext('2d');let W=0,Hh=0,eb=[],ph=0,lt=0;
+const size=()=>{const r=devicePixelRatio||1;W=cv.width=cv.clientWidth*r;Hh=cv.height=cv.clientHeight*r};size();addEventListener('resize',size);
+const gs=(x,m,s,a)=>a*Math.exp(-((x-m)**2)/(2*s*s));
+const wave=p=>gs(p,.16,.03,.13)-gs(p,.29,.008,.12)+gs(p,.32,.011,1)-gs(p,.355,.01,.28)+gs(p,.58,.05,.24);
+(function tick(t){
+ const dt=Math.min((t-lt)/1000,.1)||.016;lt=t;
+ ph=(ph+dt*(S.avg||0)/60)%1;eb.push(S.avg?wave(ph):0);if(eb.length>260)eb.shift();
+ cx.clearRect(0,0,W,Hh);cx.beginPath();
+ eb.forEach((v,i)=>{const x=i/260*W,y=Hh*.7-v*Hh*.62;i?cx.lineTo(x,y):cx.moveTo(x,y)});
+ cx.strokeStyle=COL;cx.lineWidth=2.5*(devicePixelRatio||1);cx.lineJoin='round';cx.shadowColor=COL;cx.shadowBlur=14;cx.stroke();
+ requestAnimationFrame(tick)})(0);
+setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>$('splash').remove(),700)},2000);
+</script></body></html>
